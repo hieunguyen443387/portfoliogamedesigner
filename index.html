@@ -20,12 +20,12 @@
                 extend: {
                     colors: {
                         brand: {
-                            50: '#f0fdfa', 100: '#ccfbf1', 200: '#99f6e4', 300: '#5eead4',
-                            400: '#2dd4bf', 500: '#14b8a6', 600: '#0d9488', 700: '#0f766e',
-                            900: '#134e4a'
+                            50: '#FFF6EE', 100: '#FFE7D3', 200: '#FCD0AE', 300: '#F9B98A',
+                            400: '#FBC395', 500: '#F7B279', 600: '#BF4D6F', 700: '#A8335A',
+                            900: '#5C1E33'
                         },
-                        surface: { 0: '#ffffff', 50: '#f8fafc', 100: '#f1f5f9', 200: '#e2e8f0' },
-                        ink: { 900: '#0f172a', 700: '#1e293b', 600: '#334155', 500: '#475569', 400: '#64748b' }
+                        surface: { 0: '#ffffff', 50: '#F8F8F8', 100: '#EFF1F2', 200: '#DBEBEE' },
+                        ink: { 900: '#232122', 700: '#3D3A3A', 600: '#52504F', 500: '#6E6A69', 400: '#8F8A89' }
                     },
                     fontFamily: {
                         sans: ['Inter', 'sans-serif'],
@@ -36,49 +36,129 @@
         }
     </script>
     <style>
-        html { scroll-behavior: smooth; }
-        body { background: #f8fafc; color: #334155; font-family: 'Inter', sans-serif; -webkit-font-smoothing: antialiased; }
-        ::selection { background: #ccfbf1; color: #134e4a; }
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: #F8F8F8;
+            color: #52504F;
+            font-family: 'Inter', sans-serif;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        ::selection {
+            background: #FCD0AE;
+            color: #5C1E33;
+        }
 
         .gradient-text {
-            background: linear-gradient(100deg, #0f766e 0%, #0d9488 45%, #14b8a6 100%);
-            -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
-            display: inline-block; padding-bottom: .08em;
+            background: linear-gradient(100deg, #A8335A 0%, #BF4D6F 50%, #D16C72 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: inline-block;
+            padding-bottom: .08em;
         }
 
         /* Nav active state */
-        .nav-link { position: relative; color: #475569; font-weight: 500; font-size: 14px; transition: color .2s; }
-        .nav-link::after {
-            content: ''; position: absolute; left: 0; right: 0; bottom: -6px; height: 2px;
-            background: #0d9488; transform: scaleX(0); transform-origin: left; transition: transform .25s ease;
+        .nav-link {
+            position: relative;
+            color: #6E6A69;
+            font-weight: 500;
+            font-size: 14px;
+            transition: color .2s;
         }
-        .nav-link:hover, .nav-link.active { color: #0d9488; }
-        .nav-link.active::after { transform: scaleX(1); }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: -6px;
+            height: 2px;
+            background: #BF4D6F;
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform .25s ease;
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            color: #BF4D6F;
+        }
+
+        .nav-link.active::after {
+            transform: scaleX(1);
+        }
 
         /* Scroll reveal */
-        .reveal { opacity: 0; transform: translateY(20px); transition: opacity .7s ease, transform .7s cubic-bezier(.22,1,.36,1); }
-        .reveal.is-visible { opacity: 1; transform: none; }
-        @media (prefers-reduced-motion: reduce) {
-            .reveal { opacity: 1; transform: none; transition: none; }
+        .reveal {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity .7s ease, transform .7s cubic-bezier(.22, 1, .36, 1);
         }
 
-        .preview-media img, .preview-media svg { transition: transform .6s cubic-bezier(.22,1,.36,1); }
-        .group:hover .preview-media img, .group:hover .preview-media svg { transform: scale(1.04); }
+        .reveal.is-visible {
+            opacity: 1;
+            transform: none;
+        }
 
-        .hover-link { transition: color .2s, gap .2s; }
-        .hover-link:hover { color: #0d9488; gap: .55rem; }
+        @media (prefers-reduced-motion: reduce) {
+            .reveal {
+                opacity: 1;
+                transform: none;
+                transition: none;
+            }
+        }
+
+        .preview-media img,
+        .preview-media svg {
+            transition: transform .6s cubic-bezier(.22, 1, .36, 1);
+        }
+
+        .group:hover .preview-media img,
+        .group:hover .preview-media svg {
+            transform: scale(1.04);
+        }
+
+        .hover-link {
+            transition: color .2s, gap .2s;
+        }
+
+        .hover-link:hover {
+            color: #BF4D6F;
+            gap: .55rem;
+        }
 
         /* Modals */
-        .modal { transition: opacity .22s ease; }
-        .modal-box { transition: transform .3s cubic-bezier(.34,1.4,.64,1); }
-        .modal-hidden { opacity: 0; }
-        .modal-hidden .modal-box { transform: scale(.96) translateY(14px); }
-        .modal-open { opacity: 1; }
-        .modal-open .modal-box { transform: scale(1) translateY(0); }
+        .modal {
+            transition: opacity .22s ease;
+        }
+
+        .modal-box {
+            transition: transform .3s cubic-bezier(.34, 1.4, .64, 1);
+        }
+
+        .modal-hidden {
+            opacity: 0;
+        }
+
+        .modal-hidden .modal-box {
+            transform: scale(.96) translateY(14px);
+        }
+
+        .modal-open {
+            opacity: 1;
+        }
+
+        .modal-open .modal-box {
+            transform: scale(1) translateY(0);
+        }
     </style>
 </head>
 
-<body class="antialiased selection:bg-teal-100 selection:text-teal-900">
+<body class="antialiased selection:bg-brand-200 selection:text-brand-900">
 
     <!-- ============ 1. NAVIGATION BAR ============ -->
     <nav class="fixed top-0 inset-x-0 z-50 bg-white/75 backdrop-blur-xl border-b border-slate-200/70">
@@ -86,7 +166,7 @@
             <a href="#about" class="flex items-center gap-2.5 group">
                 <div class="w-8 h-8 rounded-lg overflow-hidden bg-slate-100 ring-1 ring-slate-200 flex-shrink-0">
                     <img src="Avatar.png" alt="Nguyễn Trung Hiếu" class="w-full h-full object-cover object-top"
-                        onerror="this.src='https://placehold.co/64x64/0d9488/ffffff?text=NH'">
+                        onerror="this.src='https://placehold.co/64x64/BF4D6F/ffffff?text=NH'">
                 </div>
                 <div class="leading-tight">
                     <span class="font-display font-bold text-[13px] text-ink-900 block">NGUYỄN TRUNG HIẾU</span>
@@ -109,7 +189,8 @@
                 <i data-lucide="menu" class="w-5 h-5"></i>
             </button>
         </div>
-        <div id="mobile-menu" class="hidden md:hidden bg-white/95 backdrop-blur border-t border-slate-100 px-5 py-4 space-y-1">
+        <div id="mobile-menu"
+            class="hidden md:hidden bg-white/95 backdrop-blur border-t border-slate-100 px-5 py-4 space-y-1">
             <a href="#about" class="block py-2 text-sm font-medium text-ink-600 hover:text-brand-600">Giới thiệu</a>
             <a href="#skills" class="block py-2 text-sm font-medium text-ink-600 hover:text-brand-600">Năng lực</a>
             <a href="#projects" class="block py-2 text-sm font-medium text-ink-600 hover:text-brand-600">Dự án</a>
@@ -119,7 +200,9 @@
 
     <!-- ============ 2. HERO SECTION (7/5 ASYMMETRIC SPLIT) ============ -->
     <section id="about" class="pt-32 pb-24 md:pt-44 md:pb-32 relative overflow-hidden bg-surface-50">
-        <div class="absolute top-[-180px] left-1/2 -translate-x-1/2 w-[900px] h-[420px] bg-brand-100/50 rounded-full blur-[120px] pointer-events-none"></div>
+        <div
+            class="absolute top-[-180px] left-1/2 -translate-x-1/2 w-[900px] h-[420px] bg-brand-100/50 rounded-full blur-[120px] pointer-events-none">
+        </div>
 
         <div class="max-w-6xl mx-auto px-5 sm:px-8 relative">
             <div class="grid lg:grid-cols-12 gap-14 lg:gap-20 items-center">
@@ -129,13 +212,17 @@
                         Game &amp; Level Designer · Unity
                     </span>
 
-                    <h1 class="font-display text-[42px] sm:text-5xl lg:text-[56px] font-extrabold leading-[1.12] tracking-tight text-ink-900">
+                    <h1
+                        class="font-display text-[42px] sm:text-5xl lg:text-[56px] font-extrabold leading-[1.12] tracking-tight text-ink-900">
                         Nguyễn Trung Hiếu<br>
                         <span class="gradient-text">Game Designer</span>
                     </h1>
 
                     <p class="mt-6 text-base sm:text-[17px] leading-relaxed text-ink-500 max-w-xl">
-                        Mình là <strong class="text-ink-900 font-bold">Nguyễn Trung Hiếu</strong>, sinh viên năm cuối ngành CNTT với kinh nghiệm làm <strong class="text-ink-900 font-bold">Cộng tác viên Level Design tại Sky Game</strong>. Mình tập trung xây dựng bố cục map, kiểm soát điểm nghẽn (choke points), cân bằng pacing và tự phát triển editor tool trong Unity để rút ngắn vòng lặp playtest.
+                        Mình là <strong class="text-ink-900 font-bold">Nguyễn Trung Hiếu</strong>, sinh viên năm cuối
+                        ngành CNTT với kinh nghiệm làm <strong class="text-ink-900 font-bold">Cộng tác viên Level Design
+                            tại Sky Game</strong>. Mình tập trung xây dựng bố cục map, kiểm soát điểm nghẽn (choke
+                        points), cân bằng pacing và tự phát triển editor tool trong Unity để rút ngắn vòng lặp playtest.
                     </p>
 
                     <div class="mt-9 flex flex-col sm:flex-row gap-3.5">
@@ -153,29 +240,34 @@
                 <!-- Right 5 cols: Clean compact profile -->
                 <div class="lg:col-span-5 reveal">
                     <div class="flex flex-col sm:flex-row lg:flex-col gap-6 lg:gap-7 items-center lg:items-start">
-                        <div class="w-28 h-28 sm:w-32 lg:w-36 lg:h-36 rounded-2xl overflow-hidden ring-1 ring-slate-200 shadow-sm bg-white flex-shrink-0">
+                        <div
+                            class="w-28 h-28 sm:w-32 lg:w-36 lg:h-36 rounded-2xl overflow-hidden ring-1 ring-slate-200 shadow-sm bg-white flex-shrink-0">
                             <img src="Avatar.png" alt="Nguyễn Trung Hiếu" class="w-full h-full object-cover object-top"
-                                onerror="this.src='https://placehold.co/200x200/0d9488/ffffff?text=NH'">
+                                onerror="this.src='https://placehold.co/200x200/BF4D6F/ffffff?text=NH'">
                         </div>
                         <div class="flex-1 w-full text-center sm:text-left">
                             <p class="font-display text-xl font-bold text-ink-900">Nguyễn Trung Hiếu</p>
                             <p class="text-sm text-brand-700 font-semibold mt-0.5">Game Designer · Level Designer</p>
                             <p class="text-[13px] text-ink-500 mt-2.5 leading-relaxed">
-                                ĐH Mỏ – Địa chất (CNTT) · Chuyên dòng Puzzle, Sliding Block, Match-3 &amp; 2D Platformer.
+                                ĐH Mỏ – Địa chất (CNTT) · Chuyên dòng Puzzle, Sliding Block, Match-3 &amp; 2D
+                                Platformer.
                             </p>
 
                             <div class="grid grid-cols-3 gap-4 mt-6 pt-5 border-t border-slate-200">
                                 <div>
                                     <p class="font-display text-2xl sm:text-3xl font-extrabold text-ink-900">05</p>
-                                    <p class="text-[10px] uppercase tracking-wider text-ink-400 font-bold mt-1">Dự án Game</p>
+                                    <p class="text-[10px] uppercase tracking-wider text-ink-400 font-bold mt-1">Dự án
+                                        Game</p>
                                 </div>
                                 <div>
                                     <p class="font-display text-2xl sm:text-3xl font-extrabold text-ink-900">Unity</p>
-                                    <p class="text-[10px] uppercase tracking-wider text-ink-400 font-bold mt-1">Engine chính</p>
+                                    <p class="text-[10px] uppercase tracking-wider text-ink-400 font-bold mt-1">Engine
+                                        chính</p>
                                 </div>
                                 <div>
                                     <p class="font-display text-2xl sm:text-3xl font-extrabold text-ink-900">750</p>
-                                    <p class="text-[10px] uppercase tracking-wider text-ink-400 font-bold mt-1">TOEIC</p>
+                                    <p class="text-[10px] uppercase tracking-wider text-ink-400 font-bold mt-1">TOEIC
+                                    </p>
                                 </div>
                             </div>
 
@@ -201,7 +293,8 @@
                         Năng lực thiết kế
                     </h2>
                     <p class="mt-4 text-sm leading-relaxed text-ink-500">
-                        Bốn trụ cột cốt lõi mình áp dụng xuyên suốt quá trình làm game: từ bóc tách vòng lặp, dựng không gian màn chơi đến tối ưu cảm giác chạm và công cụ sản xuất.
+                        Bốn trụ cột cốt lõi mình áp dụng xuyên suốt quá trình làm game: từ bóc tách vòng lặp, dựng không
+                        gian màn chơi đến tối ưu cảm giác chạm và công cụ sản xuất.
                     </p>
                     <p class="mt-6 text-[12px] font-semibold text-ink-400">
                         Bấm vào từng mục để xem phân tích case study chi tiết →
@@ -214,16 +307,21 @@
 
                     <!-- Pillar 01 -->
                     <div class="grid sm:grid-cols-12 gap-3 sm:gap-6 py-7 border-b border-slate-200 items-start group">
-                        <div class="sm:col-span-2 font-display text-4xl font-extrabold text-slate-200 group-hover:text-brand-200 transition-colors leading-none">01</div>
+                        <div
+                            class="sm:col-span-2 font-display text-4xl font-extrabold text-slate-200 group-hover:text-brand-200 transition-colors leading-none">
+                            01</div>
                         <div class="sm:col-span-10">
-                            <h3 class="font-display text-lg font-bold text-ink-900 group-hover:text-brand-700 transition-colors">
+                            <h3
+                                class="font-display text-lg font-bold text-ink-900 group-hover:text-brand-700 transition-colors">
                                 Core Gameplay &amp; Systems
                             </h3>
                             <p class="text-sm text-ink-500 mt-1.5 max-w-2xl">
-                                Xây dựng chuỗi Thách thức → Phản hồi → Phần thưởng, biến mỗi tương tác nhỏ thành một quyết định chiến thuật có chiều sâu.
+                                Xây dựng chuỗi Thách thức → Phản hồi → Phần thưởng, biến mỗi tương tác nhỏ thành một
+                                quyết định chiến thuật có chiều sâu.
                             </p>
                             <div class="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2">
-                                <span class="text-[11px] font-semibold text-ink-400">Core Loop · Mechanic Tuning · Deadlock Prevention</span>
+                                <span class="text-[11px] font-semibold text-ink-400">Core Loop · Mechanic Tuning ·
+                                    Deadlock Prevention</span>
                                 <button onclick="openSkillModal('gameplay')"
                                     class="inline-flex items-center gap-1 text-[12px] font-bold text-brand-700 hover:text-brand-800">
                                     Xem case study <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
@@ -234,16 +332,21 @@
 
                     <!-- Pillar 02 -->
                     <div class="grid sm:grid-cols-12 gap-3 sm:gap-6 py-7 border-b border-slate-200 items-start group">
-                        <div class="sm:col-span-2 font-display text-4xl font-extrabold text-slate-200 group-hover:text-brand-200 transition-colors leading-none">02</div>
+                        <div
+                            class="sm:col-span-2 font-display text-4xl font-extrabold text-slate-200 group-hover:text-brand-200 transition-colors leading-none">
+                            02</div>
                         <div class="sm:col-span-10">
-                            <h3 class="font-display text-lg font-bold text-ink-900 group-hover:text-brand-700 transition-colors">
+                            <h3
+                                class="font-display text-lg font-bold text-ink-900 group-hover:text-brand-700 transition-colors">
                                 Level Architecture &amp; Pacing
                             </h3>
                             <p class="text-sm text-ink-500 mt-1.5 max-w-2xl">
-                                Kiểm soát choke points, phân tầng xếp lớp và đường cong độ khó để dẫn dắt người chơi gỡ thế kẹt mà vẫn giữ nhịp giải trí mượt mà.
+                                Kiểm soát choke points, phân tầng xếp lớp và đường cong độ khó để dẫn dắt người chơi gỡ
+                                thế kẹt mà vẫn giữ nhịp giải trí mượt mà.
                             </p>
                             <div class="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2">
-                                <span class="text-[11px] font-semibold text-ink-400">Map Layout · Choke Points · Layer Stacking</span>
+                                <span class="text-[11px] font-semibold text-ink-400">Map Layout · Choke Points · Layer
+                                    Stacking</span>
                                 <button onclick="openSkillModal('level')"
                                     class="inline-flex items-center gap-1 text-[12px] font-bold text-brand-700 hover:text-brand-800">
                                     Xem case study <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
@@ -254,16 +357,21 @@
 
                     <!-- Pillar 03 -->
                     <div class="grid sm:grid-cols-12 gap-3 sm:gap-6 py-7 border-b border-slate-200 items-start group">
-                        <div class="sm:col-span-2 font-display text-4xl font-extrabold text-slate-200 group-hover:text-brand-200 transition-colors leading-none">03</div>
+                        <div
+                            class="sm:col-span-2 font-display text-4xl font-extrabold text-slate-200 group-hover:text-brand-200 transition-colors leading-none">
+                            03</div>
                         <div class="sm:col-span-10">
-                            <h3 class="font-display text-lg font-bold text-ink-900 group-hover:text-brand-700 transition-colors">
+                            <h3
+                                class="font-display text-lg font-bold text-ink-900 group-hover:text-brand-700 transition-colors">
                                 Game Feel &amp; Casual UX
                             </h3>
                             <p class="text-sm text-ink-500 mt-1.5 max-w-2xl">
-                                Tối ưu phản hồi điều khiển, chuyển cảnh camera và luồng Menu → Play → Continue liền mạch không gây đứt quãng trải nghiệm.
+                                Tối ưu phản hồi điều khiển, chuyển cảnh camera và luồng Menu → Play → Continue liền mạch
+                                không gây đứt quãng trải nghiệm.
                             </p>
                             <div class="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2">
-                                <span class="text-[11px] font-semibold text-ink-400">Input Feel · Cinemachine · Frictionless UX</span>
+                                <span class="text-[11px] font-semibold text-ink-400">Input Feel · Cinemachine ·
+                                    Frictionless UX</span>
                                 <button onclick="openSkillModal('gamefeel')"
                                     class="inline-flex items-center gap-1 text-[12px] font-bold text-brand-700 hover:text-brand-800">
                                     Xem case study <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
@@ -274,16 +382,21 @@
 
                     <!-- Pillar 04 -->
                     <div class="grid sm:grid-cols-12 gap-3 sm:gap-6 py-7 border-b border-slate-200 items-start group">
-                        <div class="sm:col-span-2 font-display text-4xl font-extrabold text-slate-200 group-hover:text-brand-200 transition-colors leading-none">04</div>
+                        <div
+                            class="sm:col-span-2 font-display text-4xl font-extrabold text-slate-200 group-hover:text-brand-200 transition-colors leading-none">
+                            04</div>
                         <div class="sm:col-span-10">
-                            <h3 class="font-display text-lg font-bold text-ink-900 group-hover:text-brand-700 transition-colors">
+                            <h3
+                                class="font-display text-lg font-bold text-ink-900 group-hover:text-brand-700 transition-colors">
                                 Tooling &amp; Data-driven Workflow
                             </h3>
                             <p class="text-sm text-ink-500 mt-1.5 max-w-2xl">
-                                Tự xây dựng Unity Editor Tool xuất/nhập JSON và tổ chức dữ liệu ScriptableObject giúp chỉnh sửa level chủ động không cần đụng code.
+                                Tự xây dựng Unity Editor Tool xuất/nhập JSON và tổ chức dữ liệu ScriptableObject giúp
+                                chỉnh sửa level chủ động không cần đụng code.
                             </p>
                             <div class="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2">
-                                <span class="text-[11px] font-semibold text-ink-400">MapSaver/Loader · JSON Config · ScriptableObject</span>
+                                <span class="text-[11px] font-semibold text-ink-400">MapSaver/Loader · JSON Config ·
+                                    ScriptableObject</span>
                                 <button onclick="openSkillModal('technical')"
                                     class="inline-flex items-center gap-1 text-[12px] font-bold text-brand-700 hover:text-brand-800">
                                     Xem case study <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
@@ -300,18 +413,21 @@
                     <p class="text-[10px] font-bold uppercase tracking-[.16em] text-brand-600">Documentation · Excel</p>
                     <h3 class="mt-1.5 font-display text-base font-bold text-ink-900">Microsoft Excel</h3>
                     <p class="mt-1.5 text-[13px] leading-relaxed text-ink-500">
-                        Dùng để lên và quản lý trước các thông số, chỉ số trong game một cách gọn gàng trước khi đưa vào thử nghiệm.
+                        Dùng để lên và quản lý trước các thông số, chỉ số trong game một cách gọn gàng trước khi đưa vào
+                        thử nghiệm.
                     </p>
                 </div>
                 <div>
                     <p class="text-[10px] font-bold uppercase tracking-[.16em] text-brand-600">Idea &amp; GDD · Word</p>
                     <h3 class="mt-1.5 font-display text-base font-bold text-ink-900">Microsoft Word</h3>
                     <p class="mt-1.5 text-[13px] leading-relaxed text-ink-500">
-                        Trình bày ý tưởng game, luật chơi, luồng cơ chế và tài liệu thiết kế (GDD cơ bản) rõ ràng cho team.
+                        Trình bày ý tưởng game, luật chơi, luồng cơ chế và tài liệu thiết kế (GDD cơ bản) rõ ràng cho
+                        team.
                     </p>
                 </div>
                 <div>
-                    <p class="text-[10px] font-bold uppercase tracking-[.16em] text-brand-600">Rapid Prototyping · Unity</p>
+                    <p class="text-[10px] font-bold uppercase tracking-[.16em] text-brand-600">Rapid Prototyping · Unity
+                    </p>
                     <h3 class="mt-1.5 font-display text-base font-bold text-ink-900">Unity Prototype Nhanh</h3>
                     <p class="mt-1.5 text-[13px] leading-relaxed text-ink-500">
                         Dựng nhanh bản chơi thử cơ chế cốt lõi và layout màn chơi trên Unity để kiểm chứng ý tưởng sớm.
@@ -329,35 +445,64 @@
             <div class="flex flex-col md:flex-row md:items-end justify-between gap-5 reveal">
                 <div>
                     <p class="text-[11px] font-bold uppercase tracking-[.18em] text-brand-600">Selected Work</p>
-                    <h2 class="mt-3 font-display text-3xl md:text-[36px] font-extrabold text-ink-900">Dự án tiêu biểu</h2>
+                    <h2 class="mt-3 font-display text-3xl md:text-[36px] font-extrabold text-ink-900">Dự án tiêu biểu
+                    </h2>
                 </div>
                 <p class="text-sm text-ink-500 max-w-md leading-relaxed">
-                    Bao gồm 02 dự án thực tế tham gia với vai trò Level Designer tại Sky Game và 03 dự án cá nhân tự phát triển trên Unity.
+                    Bao gồm 02 dự án thực tế tham gia với vai trò Level Designer tại Sky Game và 03 dự án cá nhân tự
+                    phát triển trên Unity.
                 </p>
             </div>
 
             <!-- PART A: COMMERCIAL EXPERIENCE AT SKY GAME (BORDERLESS 2-COL EDITORIAL) -->
             <div class="mt-14 pt-10 border-t border-slate-200 reveal">
                 <div class="flex items-center justify-between mb-8">
-                    <span class="text-xs font-bold uppercase tracking-[.16em] text-ink-900">I. Dự án thực tế — Sky Game (05/2026 – Hiện tại)</span>
-                    <span class="text-xs font-semibold text-brand-700 hidden sm:inline">Cộng tác viên Level Design</span>
+                    <span class="text-xs font-bold uppercase tracking-[.16em] text-ink-900">I. Dự án thực tế — Sky Game
+                        (05/2026 – Hiện tại)</span>
+                    <span class="text-xs font-semibold text-brand-700 hidden sm:inline">Cộng tác viên Level
+                        Design</span>
                 </div>
 
                 <div class="grid md:grid-cols-2 gap-12 lg:gap-16">
                     <!-- Work 01: Popit Block Jam -->
-                    <article class="flex flex-col justify-between">
-                        <div>
-                            <div class="preview-media relative rounded-xl overflow-hidden bg-slate-100 aspect-[16/10] ring-1 ring-slate-200 mb-6">
-                                <img src="popit-block-jam.png" alt="Game Popit Block Jam — Sky Game" class="w-full h-full object-cover"
-                                    onerror="this.src='https://placehold.co/800x500/f1f5f9/0f766e?text=Popit+Block+Jam'">
-                            </div>
-
-                            <div class="flex items-baseline gap-3">
-                                <span class="font-display text-2xl font-extrabold text-brand-600">01</span>
-                                <span class="text-[11px] font-bold uppercase tracking-wider text-ink-400">Sliding Block Puzzle / Casual</span>
-                            </div>
-                            <h3 class="mt-2 font-display text-2xl font-extrabold text-ink-900">Game Popit Block Jam</h3>
+                    <article class="reveal">
+                        <div
+                            class="preview-media relative rounded-xl overflow-hidden bg-slate-100 aspect-[16/10] ring-1 ring-slate-200 mb-6">
+                            <img src="popit-block-jam.png" alt="Game Popit Block Jam — Sky Game"
+                                class="w-full h-full object-cover"
+                                onerror="this.src='https://placehold.co/800x500/DBEBEE/BF4D6F?text=Popit+Block+Jam'">
                         </div>
+
+                        <div class="flex items-baseline gap-3">
+                            <span class="font-display text-2xl font-extrabold text-brand-600">01</span>
+                            <span class="text-[11px] font-bold uppercase tracking-wider text-ink-400">Sliding Block
+                                Puzzle / Casual</span>
+                        </div>
+                        <h3 class="mt-2 font-display text-2xl font-extrabold text-ink-900">Game Popit Block Jam</h3>
+                        <p class="mt-1 text-[11px] font-bold uppercase tracking-[.16em] text-brand-700">
+                            Mechanism Tuning &amp; Map Layout</p>
+
+                        <ul
+                            class="mt-5 space-y-3.5 text-[13px] leading-relaxed text-ink-500 border-t border-slate-200 pt-4">
+                            <li>
+                                <strong class="text-ink-900 font-semibold">Phân tích &amp; tinh chỉnh mechanic:</strong>
+                                Nghiên cứu core mechanic từ Color Block Jam; linh hoạt đề xuất và thay thế các
+                                mechanic / chướng ngại vật mà game của team chưa hỗ trợ bằng cơ chế tương thích — đảm
+                                bảo
+                                tính khả thi mà vẫn giữ trọn độ hấp dẫn.
+                            </li>
+                            <li>
+                                <strong class="text-ink-900 font-semibold">Bố cục map &amp; cửa thoát:</strong> Sắp đặt
+                                khối màu, chướng ngại vật và exit points theo flow giải đố logic; kiểm soát chặt điểm
+                                nghẽn (choke points) để kích thích người chơi tìm đường gỡ khóa.
+                            </li>
+                            <li>
+                                <strong class="text-ink-900 font-semibold">Cân bằng &amp; chống deadlock:</strong> Tính
+                                toán, phân tích nước đi nhằm loại bỏ triệt để thế kẹt vô nghiệm; điều tiết độ khó tăng
+                                dần tạo cảm giác thỏa mãn khi clear bàn.
+                            </li>
+                        </ul>
+
                         <div class="mt-6 pt-3 border-t border-slate-200">
                             <a href="https://play.google.com/store/apps/details?id=com.game.popit.block.jam&amp;pcampaignid=web_share"
                                 target="_blank" rel="noopener noreferrer"
@@ -368,23 +513,47 @@
                     </article>
 
                     <!-- Work 02: Game Tile Adventure -->
-                    <article class="flex flex-col justify-between">
-                        <div>
-                            <div class="preview-media relative rounded-xl overflow-hidden bg-slate-100 aspect-[16/10] ring-1 ring-slate-200 mb-6">
-                                <img src="tile-adventure.png" alt="Game Tile Adventure — Sky Game" class="w-full h-full object-cover"
-                                    onerror="this.src='https://placehold.co/800x500/f1f5f9/0f766e?text=Tile+Adventure'">
-                            </div>
-
-                            <div class="flex items-baseline gap-3">
-                                <span class="font-display text-2xl font-extrabold text-brand-600">02</span>
-                                <span class="text-[11px] font-bold uppercase tracking-wider text-ink-400">Match-3 / Triple Match Puzzle</span>
-                            </div>
-                            <h3 class="mt-2 font-display text-2xl font-extrabold text-ink-900">Game Tile Adventure</h3>
+                    <article class="reveal">
+                        <div
+                            class="preview-media relative rounded-xl overflow-hidden bg-slate-100 aspect-[16/10] ring-1 ring-slate-200 mb-6">
+                            <img src="tile-adventure.png" alt="Game Tile Adventure — Sky Game"
+                                class="w-full h-full object-cover"
+                                onerror="this.src='https://placehold.co/800x500/DBEBEE/BF4D6F?text=Tile+Adventure'">
                         </div>
+
+                        <div class="flex items-baseline gap-3">
+                            <span class="font-display text-2xl font-extrabold text-brand-600">02</span>
+                            <span class="text-[11px] font-bold uppercase tracking-wider text-ink-400">Match-3 /
+                                Triple Match Puzzle</span>
+                        </div>
+                        <h3 class="mt-2 font-display text-2xl font-extrabold text-ink-900">Game Tile Adventure</h3>
+                        <p class="mt-1 text-[11px] font-bold uppercase tracking-[.16em] text-brand-700">
+                            Layer Stacking &amp; Playtesting</p>
+
+                        <ul
+                            class="mt-5 space-y-3.5 text-[13px] leading-relaxed text-ink-500 border-t border-slate-200 pt-4">
+                            <li>
+                                <strong class="text-ink-900 font-semibold">Phân tầng xếp lớp (Layer Stacking):</strong>
+                                Xếp chồng các lớp tile và tính toán tỷ lệ mở khóa item hợp lý, tránh làm đầy khay chứa
+                                quá sớm gây nản cho người chơi.
+                            </li>
+                            <li>
+                                <strong class="text-ink-900 font-semibold">Playtesting &amp; tinh chỉnh:</strong> Đo
+                                lường thời gian hoàn thành màn chơi, kiểm thử các nút thắt độ khó để duy trì nhịp độ
+                                giải trí thư giãn (casual flow).
+                            </li>
+                            <li>
+                                <strong class="text-ink-900 font-semibold">Tối ưu trải nghiệm casual:</strong> Điều
+                                chỉnh pacing và phân bổ item dựa trên dữ liệu playtest — giữ luồng chơi nhẹ nhàng nhưng
+                                vẫn có điểm nhấn thử thách trước mỗi màn.
+                            </li>
+                        </ul>
+
                         <div class="mt-6 pt-3 border-t border-slate-200">
-                            <a href="https://youtube.com/shorts/b9WonsPyO7o?feature=share" target="_blank" rel="noopener noreferrer"
+                            <a href="https://play.google.com/store/apps/details?id=com.puzzleone.tile.adventure.match3&pcampaignid=web_share"
+                                target="_blank" rel="noopener noreferrer"
                                 class="inline-flex items-center gap-1.5 text-[12.5px] font-bold text-brand-700 hover-link">
-                                Xem gameplay <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+                                Link tải game <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
                             </a>
                         </div>
                     </article>
@@ -394,7 +563,8 @@
             <!-- PART B: PERSONAL UNITY PROJECTS (FLAGSHIP TOP + ALTERNATING SHOWCASE) -->
             <div class="mt-20 pt-12 border-t border-slate-200">
                 <div class="flex items-center justify-between mb-12 reveal">
-                    <span class="text-xs font-bold uppercase tracking-[.16em] text-ink-900">Dự án cá nhân tiêu biểu — Unity / C#</span>
+                    <span class="text-xs font-bold uppercase tracking-[.16em] text-ink-900">Dự án cá nhân tiêu biểu —
+                        Unity / C#</span>
                     <span class="text-xs font-semibold text-ink-400 hidden sm:inline">03 tựa game tự hoàn thiện</span>
                 </div>
 
@@ -404,8 +574,8 @@
                         <div onclick="openProjectVideoModal('blockdash')"
                             class="preview-media group relative rounded-2xl overflow-hidden bg-ink-900 aspect-[16/10] ring-1 ring-slate-800 cursor-pointer shadow-sm">
                             <img src="LogoGameBlockDash2D.png" alt="Block Dash 2D build Unity"
-                                    class="w-full h-full object-cover"
-                                    onerror="this.src='https://placehold.co/800x500/0f172a/2dd4bf?text=Block+Dash+2D'">
+                                class="w-full h-full object-cover"
+                                onerror="this.src='https://placehold.co/800x500/232122/F7B279?text=Block+Dash+2D'">
                             <div
                                 class="absolute inset-0 bg-ink-900/75 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col items-center justify-center p-6 text-center">
                                 <span class="text-[11px] font-bold uppercase tracking-[.2em] text-brand-300">Escape /
@@ -414,7 +584,8 @@
                                     2D</h4>
                                 <span
                                     class="mt-4 inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-brand-600 text-white text-xs font-bold shadow">
-                                    <i data-lucide="play" class="w-3.5 h-3.5 fill-current"></i> Xem Gameplay Demo (2 videos)
+                                    <i data-lucide="play" class="w-3.5 h-3.5 fill-current"></i> Xem Gameplay Demo (2
+                                    videos)
                                 </span>
                             </div>
                         </div>
@@ -423,31 +594,45 @@
                     <div class="lg:col-span-5">
                         <div class="flex items-center gap-3">
                             <span class="font-display text-4xl font-extrabold text-slate-200 leading-none">01</span>
-                            <span class="text-[10px] font-bold uppercase tracking-[.18em] text-brand-600">Unity / C# / Editor Tool</span>
+                            <span class="text-[10px] font-bold uppercase tracking-[.18em] text-brand-600">Unity / C# /
+                                Editor Tool</span>
                         </div>
-                        <h3 class="mt-3 font-display text-3xl font-extrabold text-ink-900">Block Dash 2D (Escape / Block Jam Puzzle)</h3>
+                        <h3 class="mt-3 font-display text-3xl font-extrabold text-ink-900">Block Dash 2D (Escape / Block
+                            Jam Puzzle)</h3>
                         <p class="mt-2.5 text-[14.5px] leading-relaxed text-ink-600">
-                            Mỗi khối mũi tên chỉ đi một hướng — người chơi phải gỡ thế kẹt để đưa toàn bộ block ra cổng thoát.
+                            Mỗi khối mũi tên chỉ đi một hướng — người chơi phải gỡ thế kẹt để đưa toàn bộ block ra cổng
+                            thoát.
                         </p>
 
                         <ul class="mt-6 space-y-3.5 text-[13px] text-ink-500 border-t border-slate-200 pt-4">
                             <li>
-                                <strong class="text-ink-900 font-semibold">Core Mechanic &amp; Level Design:</strong> Xây dựng cơ chế escape-jam trên lưới: block trượt đến khi bị cản rồi đi dọc viền vào cổng; bố trí choke point, cổng một chiều và 6+ loại block (mũi tên, hai chiều, lùi, băng, bom chịu lực, bom thời gian) tạo thế kẹt có lối giải.
+                                <strong class="text-ink-900 font-semibold">Core Mechanic &amp; Level Design:</strong>
+                                Xây dựng cơ chế escape-jam trên lưới: block trượt đến khi bị cản rồi đi dọc viền vào
+                                cổng; bố trí choke point, cổng một chiều và 6+ loại block (mũi tên, hai chiều, lùi,
+                                băng, bom chịu lực, bom thời gian) tạo thế kẹt có lối giải.
                             </li>
                             <li>
-                                <strong class="text-ink-900 font-semibold">Cân bằng &amp; Booster:</strong> Tích hợp Remove / Reverse / Shuffle kèm điều kiện sử dụng (không đảo block băng, không lãng phí lượt khi click nhầm) — kiểm soát deadlock mà vẫn giữ thử thách giải đố.
+                                <strong class="text-ink-900 font-semibold">Cân bằng &amp; Booster:</strong> Tích hợp
+                                Remove / Reverse / Shuffle kèm điều kiện sử dụng (không đảo block băng, không lãng phí
+                                lượt khi click nhầm) — kiểm soát deadlock mà vẫn giữ thử thách giải đố.
                             </li>
                             <li>
-                                <strong class="text-ink-900 font-semibold">Tool xếp map riêng (MapSaver / MapLoader + Custom Inspector):</strong> Quét scene xuất cấu hình bàn cờ, viền, cổng và từng block (tọa độ lưới, hướng, trạng thái băng/bom) thành file JSON; load lại map từ palette prefab, tự nhận diện level cao nhất, có nút Load/Restart ngay trong Setting Panel — rút ngắn vòng lặp design → playtest.
+                                <strong class="text-ink-900 font-semibold">Tool xếp map riêng (MapSaver / MapLoader +
+                                    Custom Inspector):</strong> Quét scene xuất cấu hình bàn cờ, viền, cổng và từng
+                                block (tọa độ lưới, hướng, trạng thái băng/bom) thành file JSON; load lại map từ palette
+                                prefab, tự nhận diện level cao nhất, có nút Load/Restart ngay trong Setting Panel — rút
+                                ngắn vòng lặp design → playtest.
                             </li>
                             <li>
-                                <strong class="text-ink-900 font-semibold">Progress &amp; UX Flow:</strong> Lưu session theo level (vị trí/hướng/trạng thái block + số lượt booster) cho Continue/Retry sau khi thua hoặc thoát app; hoàn thiện luồng Menu → Play → Win/Lose với trạng thái nút Continue dựa trên dữ liệu save thực tế.
+                                <strong class="text-ink-900 font-semibold">Progress &amp; UX Flow:</strong> Lưu session
+                                theo level (vị trí/hướng/trạng thái block + số lượt booster) cho Continue/Retry sau khi
+                                thua hoặc thoát app; hoàn thiện luồng Menu → Play → Win/Lose với trạng thái nút Continue
+                                dựa trên dữ liệu save thực tế.
                             </li>
                         </ul>
 
                         <div class="mt-7 flex flex-wrap items-center gap-6">
-                            <button
-                                onclick="openProjectVideoModal('blockdash')"
+                            <button onclick="openProjectVideoModal('blockdash')"
                                 class="inline-flex items-center gap-1.5 text-[13px] font-bold text-brand-700 hover-link">
                                 Gameplay Demo <i data-lucide="play" class="w-3.5 h-3.5"></i>
                             </button>
@@ -455,7 +640,8 @@
                                 class="inline-flex items-center gap-1.5 text-[13px] font-bold text-ink-600 hover-link">
                                 Chi tiết Editor Tool <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
                             </button>
-                            <a href="https://github.com/hieunguyen443387/Game-Block-Dash-2D.git" target="_blank" rel="noopener noreferrer"
+                            <a href="https://github.com/hieunguyen443387/Game-Block-Dash-2D.git" target="_blank"
+                                rel="noopener noreferrer"
                                 class="inline-flex items-center gap-1.5 text-[13px] font-bold text-ink-500 hover-link">
                                 Source Code <i data-lucide="github" class="w-3.5 h-3.5"></i>
                             </a>
@@ -473,7 +659,7 @@
                                 class="preview-media group relative rounded-2xl overflow-hidden bg-ink-900 aspect-[16/10] ring-1 ring-slate-800 cursor-pointer shadow-sm">
                                 <img src="ninjafrog.png" alt="Ninja Frog Adventure build Unity"
                                     class="w-full h-full object-cover"
-                                    onerror="this.src='https://placehold.co/800x500/0f172a/2dd4bf?text=Ninja+Frog+Adventure'">
+                                    onerror="this.src='https://placehold.co/800x500/232122/F7B279?text=Ninja+Frog+Adventure'">
                                 <div
                                     class="absolute inset-0 bg-ink-900/75 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col items-center justify-center p-6 text-center">
                                     <span class="text-[11px] font-bold uppercase tracking-[.2em] text-brand-300">2D
@@ -482,7 +668,8 @@
                                         Frog Adventure</h4>
                                     <span
                                         class="mt-4 inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-brand-600 text-white text-xs font-bold shadow">
-                                        <i data-lucide="play" class="w-3.5 h-3.5 fill-current"></i> Gameplay Demo (2 videos)
+                                        <i data-lucide="play" class="w-3.5 h-3.5 fill-current"></i> Gameplay Demo (2
+                                        videos)
                                     </span>
                                 </div>
                             </div>
@@ -491,22 +678,36 @@
                         <div class="lg:col-span-5">
                             <div class="flex items-center gap-3">
                                 <span class="font-display text-4xl font-extrabold text-slate-200 leading-none">02</span>
-                                <span class="text-[10px] font-bold uppercase tracking-[.18em] text-brand-600">Unity / C# / Cinemachine</span>
+                                <span class="text-[10px] font-bold uppercase tracking-[.18em] text-brand-600">Unity / C#
+                                    / Cinemachine</span>
                             </div>
-                            <h3 class="mt-3 font-display text-3xl font-extrabold text-ink-900">Ninja Frog Adventure (2D Platformer)</h3>
+                            <h3 class="mt-3 font-display text-3xl font-extrabold text-ink-900">Ninja Frog Adventure (2D
+                                Platformer)</h3>
 
                             <ul class="mt-6 space-y-3.5 text-[13px] text-ink-500 border-t border-slate-200 pt-4">
                                 <li>
-                                    <strong class="text-ink-900 font-semibold">Gameplay &amp; Game feel:</strong> Dựng điều khiển ninja pixel-art (chạy, nhảy đôi, wall-jump/wall-slide, ném shuriken 3 hướng); ngắt/gắn Cinemachine Follow lúc chết – hồi sinh để camera rơi cùng nhân vật rồi snap về checkpoint.
+                                    <strong class="text-ink-900 font-semibold">Gameplay &amp; Game feel:</strong> Dựng
+                                    điều khiển ninja pixel-art (chạy, nhảy đôi, wall-jump/wall-slide, ném shuriken 3
+                                    hướng); ngắt/gắn Cinemachine Follow lúc chết – hồi sinh để camera rơi cùng nhân vật
+                                    rồi snap về checkpoint.
                                 </li>
                                 <li>
-                                    <strong class="text-ink-900 font-semibold">Level streaming &amp; Parallax:</strong> Chia map thành chunk 64 tile, chỉ giữ 3 chunk quanh camera và bật/tắt nhóm nội dung theo khoảng cách 25 units; nền tilemap parallax tái chế vô hạn — tối ưu hiệu năng trên bản build.
+                                    <strong class="text-ink-900 font-semibold">Level streaming &amp; Parallax:</strong>
+                                    Chia map thành chunk 64 tile, chỉ giữ 3 chunk quanh camera và bật/tắt nhóm nội dung
+                                    theo khoảng cách 25 units; nền tilemap parallax tái chế vô hạn — tối ưu hiệu năng
+                                    trên bản build.
                                 </li>
                                 <li>
-                                    <strong class="text-ink-900 font-semibold">Enemy AI, Bẫy &amp; Checkpoint:</strong> Thiết kế 10+ loại địch với AI riêng (tuần tra, đuổi có raycast, nhảy tính quỹ đạo, lăn miễn nhiễm, dịch chuyển, bắn đạn, boss đổi phase/tách đá) cùng 4 loại bẫy; dùng Animation Event căn đúng frame chuyển phase, dễ cân chỉnh không sửa code.
+                                    <strong class="text-ink-900 font-semibold">Enemy AI, Bẫy &amp; Checkpoint:</strong>
+                                    Thiết kế 10+ loại địch với AI riêng (tuần tra, đuổi có raycast, nhảy tính quỹ đạo,
+                                    lăn miễn nhiễm, dịch chuyển, bắn đạn, boss đổi phase/tách đá) cùng 4 loại bẫy; dùng
+                                    Animation Event căn đúng frame chuyển phase, dễ cân chỉnh không sửa code.
                                 </li>
                                 <li>
-                                    <strong class="text-ink-900 font-semibold">Save/Load &amp; UI Flow:</strong> Lưu JSON theo từng enemy ID (máu, vị trí, trạng thái chết) và player (máu, scene, vị trí); hoàn thiện luồng Menu → Pause → Game Over → Win → Continue, chuyển scene qua hiệu ứng fade.
+                                    <strong class="text-ink-900 font-semibold">Save/Load &amp; UI Flow:</strong> Lưu
+                                    JSON theo từng enemy ID (máu, vị trí, trạng thái chết) và player (máu, scene, vị
+                                    trí); hoàn thiện luồng Menu → Pause → Game Over → Win → Continue, chuyển scene qua
+                                    hiệu ứng fade.
                                 </li>
                             </ul>
 
@@ -516,8 +717,7 @@
                                     class="inline-flex items-center gap-1.5 text-[13px] font-bold text-ink-500 hover-link">
                                     Source Code <i data-lucide="github" class="w-3.5 h-3.5"></i>
                                 </a>
-                                <button
-                                    onclick="openProjectVideoModal('ninjafrog')"
+                                <button onclick="openProjectVideoModal('ninjafrog')"
                                     class="inline-flex items-center gap-1.5 text-[13px] font-bold text-brand-700 hover-link">
                                     Gameplay Demo <i data-lucide="play" class="w-3.5 h-3.5"></i>
                                 </button>
@@ -532,7 +732,7 @@
                                 class="preview-media group relative rounded-2xl overflow-hidden bg-ink-900 aspect-[16/10] ring-1 ring-slate-800 cursor-pointer shadow-sm">
                                 <img src="game2048-gameplay.jpg" alt="Game 2048 build Unity"
                                     class="w-full h-full object-cover"
-                                    onerror="this.src='https://placehold.co/800x500/0f172a/2dd4bf?text=Game+2048'">
+                                    onerror="this.src='https://placehold.co/800x500/232122/F7B279?text=Game+2048'">
                                 <div
                                     class="absolute inset-0 bg-ink-900/75 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col items-center justify-center p-6 text-center">
                                     <span class="text-[11px] font-bold uppercase tracking-[.2em] text-brand-300">Casual
@@ -550,19 +750,30 @@
                         <div class="lg:col-span-5">
                             <div class="flex items-center gap-3">
                                 <span class="font-display text-4xl font-extrabold text-slate-200 leading-none">03</span>
-                                <span class="text-[10px] font-bold uppercase tracking-[.18em] text-brand-600">Unity / uGUI</span>
+                                <span class="text-[10px] font-bold uppercase tracking-[.18em] text-brand-600">Unity /
+                                    uGUI</span>
                             </div>
-                            <h3 class="mt-3 font-display text-3xl font-extrabold text-ink-900">Game 2048 (Casual / Puzzle)</h3>
+                            <h3 class="mt-3 font-display text-3xl font-extrabold text-ink-900">Game 2048 (Casual /
+                                Puzzle)</h3>
 
                             <ul class="mt-6 space-y-3.5 text-[13px] text-ink-500 border-t border-slate-200 pt-4">
                                 <li>
-                                    <strong class="text-ink-900 font-semibold">Luật chơi &amp; Kiến trúc:</strong> Cài đặt luật 2048 chuẩn trên bàn cờ suy kích thước từ scene: duyệt ô theo hướng trượt + cờ lock để mỗi quân chỉ gộp 1 lần/lượt, spawn đúng 1 tile sau mỗi nước đi, nhận diện Game Over khi bàn đầy và hết nước gộp.
+                                    <strong class="text-ink-900 font-semibold">Luật chơi &amp; Kiến trúc:</strong> Cài
+                                    đặt luật 2048 chuẩn trên bàn cờ suy kích thước từ scene: duyệt ô theo hướng trượt +
+                                    cờ lock để mỗi quân chỉ gộp 1 lần/lượt, spawn đúng 1 tile sau mỗi nước đi, nhận diện
+                                    Game Over khi bàn đầy và hết nước gộp.
                                 </li>
                                 <li>
-                                    <strong class="text-ink-900 font-semibold">Casual UX &amp; Game feel:</strong> Khóa input 0,1s khớp animation trượt, hỗ trợ WASD lẫn mũi tên, trễ 1s rồi fade màn thua để người chơi kịp nhận kết quả; cộng điểm theo tile mới và lưu high score qua PlayerPrefs tạo động lực chơi lại.
+                                    <strong class="text-ink-900 font-semibold">Casual UX &amp; Game feel:</strong> Khóa
+                                    input 0,1s khớp animation trượt, hỗ trợ WASD lẫn mũi tên, trễ 1s rồi fade màn thua
+                                    để người chơi kịp nhận kết quả; cộng điểm theo tile mới và lưu high score qua
+                                    PlayerPrefs tạo động lực chơi lại.
                                 </li>
                                 <li>
-                                    <strong class="text-ink-900 font-semibold">Data-driven &amp; mở rộng:</strong> Tách Model–Controller–View–Data, dùng ScriptableObject (TileState) cho phép designer tạo cấp số/bảng màu mới không đụng code; xử lý rebuild layout và alpha để tile hiển thị đúng mọi resolution.
+                                    <strong class="text-ink-900 font-semibold">Data-driven &amp; mở rộng:</strong> Tách
+                                    Model–Controller–View–Data, dùng ScriptableObject (TileState) cho phép designer tạo
+                                    cấp số/bảng màu mới không đụng code; xử lý rebuild layout và alpha để tile hiển thị
+                                    đúng mọi resolution.
                                 </li>
                             </ul>
 
@@ -598,21 +809,24 @@
                     <p class="font-display text-5xl font-extrabold text-slate-200 leading-none">01</p>
                     <h3 class="mt-5 font-display text-lg font-bold text-ink-900">Bóc tách trước, dựng sau</h3>
                     <p class="mt-2.5 text-[13.5px] leading-relaxed text-ink-500">
-                        Hiểu rõ vì sao một màn chơi tạo được sự cuốn hút hoặc gây kẹt trước khi đặt block vào map. Phân tích kỹ core loop và choke points giúp mọi quyết định thiết kế đều có chủ đích.
+                        Hiểu rõ vì sao một màn chơi tạo được sự cuốn hút hoặc gây kẹt trước khi đặt block vào map. Phân
+                        tích kỹ core loop và choke points giúp mọi quyết định thiết kế đều có chủ đích.
                     </p>
                 </div>
                 <div class="border-t-2 border-ink-900 pt-5 reveal">
                     <p class="font-display text-5xl font-extrabold text-slate-200 leading-none">02</p>
                     <h3 class="mt-5 font-display text-lg font-bold text-ink-900">Tạo điểm nhấn từ cơ chế</h3>
                     <p class="mt-2.5 text-[13.5px] leading-relaxed text-ink-500">
-                        Một khối trượt một chiều hay một khay chứa 7 ô — cơ chế cốt lõi càng rõ ràng thì người chơi càng dễ nắm bắt trong vài giây đầu nhưng vẫn đủ chiều sâu để chinh phục.
+                        Một khối trượt một chiều hay một khay chứa 7 ô — cơ chế cốt lõi càng rõ ràng thì người chơi càng
+                        dễ nắm bắt trong vài giây đầu nhưng vẫn đủ chiều sâu để chinh phục.
                     </p>
                 </div>
                 <div class="border-t-2 border-ink-900 pt-5 reveal">
                     <p class="font-display text-5xl font-extrabold text-slate-200 leading-none">03</p>
                     <h3 class="mt-5 font-display text-lg font-bold text-ink-900">Chủ động công cụ &amp; phối hợp</h3>
                     <p class="mt-2.5 text-[13.5px] leading-relaxed text-ink-500">
-                        Tự xây tool hỗ trợ xếp map, kiên nhẫn playtest tinh chỉnh độ khó và luôn trao đổi sát sao với Dev/Artist để đảm bảo tính khả thi của sản phẩm.
+                        Tự xây tool hỗ trợ xếp map, kiên nhẫn playtest tinh chỉnh độ khó và luôn trao đổi sát sao với
+                        Dev/Artist để đảm bảo tính khả thi của sản phẩm.
                     </p>
                 </div>
             </div>
@@ -629,9 +843,11 @@
                         Kết nối cho dự án<br>game tiếp theo.
                     </h2>
                     <p class="mt-4 text-sm text-ink-500 leading-relaxed max-w-md">
-                        Mình luôn cởi mở trao đổi về Game Design, Level Design hoặc các cơ hội hợp tác phát triển sản phẩm. Hãy liên hệ trực tiếp qua các kênh bên cạnh nhé.
+                        Mình luôn cởi mở trao đổi về Game Design, Level Design hoặc các cơ hội hợp tác phát triển sản
+                        phẩm. Hãy liên hệ trực tiếp qua các kênh bên cạnh nhé.
                     </p>
-                    <a href="https://mail.google.com/mail/?view=cm&fs=1&to=hieeunguyen1909@gmail.com" target="_blank" rel="noopener noreferrer"
+                    <a href="https://mail.google.com/mail/?view=cm&fs=1&to=hieeunguyen1909@gmail.com" target="_blank"
+                        rel="noopener noreferrer"
                         class="mt-7 inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-bold text-sm transition-all hover:-translate-y-0.5 shadow-sm shadow-brand-600/20">
                         Gửi email ngay <i data-lucide="arrow-right" class="w-4 h-4"></i>
                     </a>
@@ -639,37 +855,43 @@
 
                 <div class="reveal md:pt-8">
                     <div class="divide-y divide-slate-200 border-t border-b border-slate-200">
-                        <a href="https://mail.google.com/mail/?view=cm&fs=1&to=hieeunguyen1909@gmail.com" target="_blank" rel="noopener noreferrer"
+                        <a href="https://mail.google.com/mail/?view=cm&fs=1&to=hieeunguyen1909@gmail.com"
+                            target="_blank" rel="noopener noreferrer"
                             class="flex items-center justify-between py-3.5 hover:text-brand-700 transition-colors group">
-                            <span class="flex items-center gap-3 text-sm font-semibold text-ink-700 group-hover:text-brand-700">
+                            <span
+                                class="flex items-center gap-3 text-sm font-semibold text-ink-700 group-hover:text-brand-700">
                                 <i data-lucide="mail" class="w-4 h-4 text-brand-600"></i> hieeunguyen1909@gmail.com
                             </span>
                             <i data-lucide="arrow-up-right" class="w-4 h-4 text-ink-400 group-hover:text-brand-600"></i>
                         </a>
                         <a href="tel:0942302635"
                             class="flex items-center justify-between py-3.5 hover:text-brand-700 transition-colors group">
-                            <span class="flex items-center gap-3 text-sm font-semibold text-ink-700 group-hover:text-brand-700">
+                            <span
+                                class="flex items-center gap-3 text-sm font-semibold text-ink-700 group-hover:text-brand-700">
                                 <i data-lucide="phone" class="w-4 h-4 text-brand-600"></i> 094 230 2635
                             </span>
                             <i data-lucide="arrow-up-right" class="w-4 h-4 text-ink-400 group-hover:text-brand-600"></i>
                         </a>
                         <a href="https://github.com/hieunguyen443387" target="_blank" rel="noopener noreferrer"
                             class="flex items-center justify-between py-3.5 hover:text-brand-700 transition-colors group">
-                            <span class="flex items-center gap-3 text-sm font-semibold text-ink-700 group-hover:text-brand-700">
+                            <span
+                                class="flex items-center gap-3 text-sm font-semibold text-ink-700 group-hover:text-brand-700">
                                 <i data-lucide="github" class="w-4 h-4 text-brand-600"></i> github.com/hieunguyen443387
                             </span>
                             <i data-lucide="arrow-up-right" class="w-4 h-4 text-ink-400 group-hover:text-brand-600"></i>
                         </a>
                         <div class="flex items-center justify-between py-3.5">
                             <span class="flex items-center gap-3 text-sm font-semibold text-ink-700">
-                                <i data-lucide="map-pin" class="w-4 h-4 text-brand-600"></i> Bắc Từ Liêm, Hà Nội · TOEIC 750
+                                <i data-lucide="map-pin" class="w-4 h-4 text-brand-600"></i> Bắc Từ Liêm, Hà Nội · TOEIC
+                                750
                             </span>
                         </div>
                     </div>
                 </div>
             </div>
 
-            <div class="mt-16 pt-6 border-t border-slate-200 flex flex-col sm:flex-row justify-between items-center gap-3 text-[11px] text-ink-400">
+            <div
+                class="mt-16 pt-6 border-t border-slate-200 flex flex-col sm:flex-row justify-between items-center gap-3 text-[11px] text-ink-400">
                 <p>© 2026 Nguyễn Trung Hiếu — Game Design Portfolio</p>
                 <p>Hà Nội, Việt Nam</p>
             </div>
@@ -677,38 +899,46 @@
     </footer>
 
     <!-- ============ SKILL CASE STUDY MODAL ============ -->
-    <div id="skill-modal" class="modal modal-hidden fixed inset-0 z-50 items-center justify-center bg-ink-900/70 backdrop-blur-sm p-4"
+    <div id="skill-modal"
+        class="modal modal-hidden fixed inset-0 z-50 items-center justify-center bg-ink-900/70 backdrop-blur-sm p-4"
         style="display:none" onclick="handleSkillModalBackdropClick(event)">
         <div id="skill-modal-content"
             class="modal-box relative w-full max-w-2xl bg-white rounded-2xl overflow-hidden shadow-2xl max-h-[88vh] flex flex-col">
             <div class="flex items-center justify-between px-6 py-4 border-b border-slate-200 shrink-0">
                 <div class="flex items-center gap-3">
-                    <div id="skill-modal-icon-bg" class="w-8 h-8 rounded-lg bg-brand-600 text-white flex items-center justify-center"></div>
+                    <div id="skill-modal-icon-bg"
+                        class="w-8 h-8 rounded-lg bg-brand-600 text-white flex items-center justify-center"></div>
                     <div>
-                        <h3 id="skill-modal-title" class="font-display text-base font-bold text-ink-900 leading-tight"></h3>
+                        <h3 id="skill-modal-title" class="font-display text-base font-bold text-ink-900 leading-tight">
+                        </h3>
                         <p class="text-[11px] text-brand-700 font-semibold">Case study · Game Design</p>
                     </div>
                 </div>
                 <button onclick="closeSkillModal()"
-                    class="w-8 h-8 rounded-full hover:bg-slate-100 text-ink-400 hover:text-red-500 flex items-center justify-center"
+                    class="w-8 h-8 rounded-full hover:bg-slate-100 text-ink-400 hover:text-brand-600 flex items-center justify-center"
                     aria-label="Đóng"><i data-lucide="x" class="w-4 h-4"></i></button>
             </div>
 
             <div class="p-6 md:p-7 overflow-y-auto space-y-6 text-[13px] text-ink-600">
                 <div>
-                    <p class="text-[10px] font-bold uppercase tracking-[.14em] text-amber-700">1. Thách thức thiết kế</p>
+                    <p class="text-[10px] font-bold uppercase tracking-[.14em] text-brand-700">1. Thách thức thiết kế
+                    </p>
                     <p id="skill-modal-challenge" class="mt-2 leading-relaxed"></p>
                 </div>
                 <div>
-                    <p class="text-[10px] font-bold uppercase tracking-[.14em] text-brand-700 border-b border-slate-200 pb-2">2. Cách tiếp cận</p>
+                    <p
+                        class="text-[10px] font-bold uppercase tracking-[.14em] text-brand-700 border-b border-slate-200 pb-2">
+                        2. Cách tiếp cận</p>
                     <div id="skill-modal-methodology" class="mt-3 space-y-3"></div>
                 </div>
                 <div>
-                    <p class="text-[10px] font-bold uppercase tracking-[.14em] text-ink-500">3. Công cụ &amp; sản phẩm bàn giao</p>
+                    <p class="text-[10px] font-bold uppercase tracking-[.14em] text-ink-500">3. Công cụ &amp; sản phẩm
+                        bàn giao</p>
                     <div id="skill-modal-deliverables" class="mt-3 flex flex-wrap gap-2"></div>
                 </div>
                 <div class="border-t border-slate-200 pt-4">
-                    <p class="text-[10px] font-bold uppercase tracking-[.14em] text-emerald-700">4. Kết quả &amp; bài học</p>
+                    <p class="text-[10px] font-bold uppercase tracking-[.14em] text-brand-700">4. Kết quả &amp; bài học
+                    </p>
                     <p id="skill-modal-outcome" class="mt-2 leading-relaxed"></p>
                 </div>
             </div>
@@ -731,7 +961,8 @@
             <div class="flex items-center justify-between px-6 py-4 border-b border-slate-200 gap-3">
                 <div class="flex items-center gap-3 min-w-0">
                     <span class="w-2 h-2 rounded-full bg-brand-500 animate-pulse flex-shrink-0"></span>
-                    <h3 id="modal-video-title" class="font-display text-sm font-bold text-ink-900 truncate">Gameplay Demo</h3>
+                    <h3 id="modal-video-title" class="font-display text-sm font-bold text-ink-900 truncate">Gameplay
+                        Demo</h3>
                     <span id="modal-video-counter"
                         class="hidden px-2.5 py-0.5 rounded-full bg-brand-50 text-brand-700 text-[11px] font-bold flex-shrink-0">
                         1 / 2
@@ -751,7 +982,7 @@
                         </button>
                     </div>
                     <button onclick="closeVideoModal()"
-                        class="w-8 h-8 rounded-full hover:bg-slate-100 text-ink-400 hover:text-red-500 flex items-center justify-center"
+                        class="w-8 h-8 rounded-full hover:bg-slate-100 text-ink-400 hover:text-brand-600 flex items-center justify-center"
                         aria-label="Đóng"><i data-lucide="x" class="w-4 h-4"></i></button>
                 </div>
             </div>
@@ -827,12 +1058,12 @@
             },
             level: {
                 title: 'Level Architecture & Pacing',
-                icon: 'layers', iconBg: 'bg-violet-600',
+                icon: 'layers', iconBg: 'bg-brand-600',
                 challenge: 'Tránh hai cực đoan: người chơi ngợp ở màn khó hoặc nhàm chán ở màn dễ. Làm sao phân bổ thử thách theo một nhịp có chủ đích?',
                 methodology: [
-                    { title: 'Choke point & lối giải', desc: 'Trong Block Dash 2D và Popit Block Jam, bố trí điểm nghẽn, cổng một chiều và 6+ loại block để tạo thế kẹt — sau đó truy đi tìm lối giải, đảm bảo tính khả thi.' },
-                    { title: 'Difficulty ramp', desc: 'Đường cong răng cưa: giới thiệu cơ chế → luyện tập → đỉnh thử thách → nghỉ ngơi. Áp dụng cho cả platformer lẫn puzzle casual.' },
-                    { title: 'Spatial & telegraphing', desc: 'Căn vị trí bẫy/kẻ địch với tầm nhìn camera và tốc độ nhân vật; boss báo trước bằng Animation Event để người chơi kịp đọc tình huống.' }
+                    { title: 'Choke point & lối giải', desc: 'Popit Block Jam: sắp khối màu, chướng ngại vật và exit points theo flow giải đố logic, kiểm soát chặt điểm nghẽn để kích thích người chơi gỡ khóa. Block Dash 2D: bố trí cổng một chiều và 6+ loại block tạo thế kẹt có lối giải.' },
+                    { title: 'Layer stacking & khay chứa', desc: 'Tile Adventure: xếp chồng các lớp tile, tính toán tỷ lệ mở khóa item hợp lý — tránh làm đầy khay chứa quá sớm gây nản cho người chơi.' },
+                    { title: 'Difficulty ramp & playtest', desc: 'Popit Block Jam: phân tích nước đi để loại bỏ thế kẹt vô nghiệm rồi điều tiết độ khó tăng dần. Tile Adventure: đo thời gian hoàn thành màn chơi, kiểm thử các nút thắt để giữ nhịp giải trí thư giãn (casual flow).' }
                 ],
                 deliverables: ['Level Grid Map', 'Pacing Curve', 'Hazard Placement Map', 'Level JSON (tool xuất)'],
                 outcome: 'Duy trì trạng thái flow, giảm tỷ lệ bỏ cuộc và tăng động lực chơi lại.'
@@ -851,7 +1082,7 @@
             },
             technical: {
                 title: 'Tooling & Data-driven Workflow',
-                icon: 'wrench', iconBg: 'bg-amber-600',
+                icon: 'wrench', iconBg: 'bg-brand-700',
                 challenge: 'Xếp và chỉnh sửa hàng chục level bằng tay vừa chậm vừa dễ sai sót, và designer phải phụ thuộc dev mỗi lần cập nhật dữ liệu.',
                 methodology: [
                     { title: 'Editor tool trong Unity (MapSaver / MapLoader)', desc: 'Custom Inspector quét scene xuất cấu hình bàn cờ, viền, cổng và từng block (tọa độ lưới, hướng, trạng thái băng/bom) thành file JSON; load lại từ palette prefab, tự nhận diện level cao nhất và có nút Load/Restart ngay trong Setting Panel.' },
