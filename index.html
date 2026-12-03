@@ -255,7 +255,7 @@
 
                             <div class="grid grid-cols-3 gap-4 mt-6 pt-5 border-t border-slate-200">
                                 <div>
-                                    <p class="font-display text-2xl sm:text-3xl font-extrabold text-ink-900">05</p>
+                                    <p class="font-display text-2xl sm:text-3xl font-extrabold text-ink-900">06</p>
                                     <p class="text-[10px] uppercase tracking-wider text-ink-400 font-bold mt-1">Dự án
                                         Game</p>
                                 </div>
@@ -449,7 +449,7 @@
                     </h2>
                 </div>
                 <p class="text-sm text-ink-500 max-w-md leading-relaxed">
-                    Bao gồm 02 dự án thực tế tham gia với vai trò Level Designer tại Sky Game và 03 dự án cá nhân tự
+                    Bao gồm 02 dự án thực tế tham gia với vai trò Level Designer tại Sky Game và 04 dự án cá nhân tự
                     phát triển trên Unity.
                 </p>
             </div>
@@ -725,7 +725,78 @@
                         </div>
                     </article>
 
-                    <!-- 03: GAME 2048 -->
+                    <!-- 03: NUMBER MATCH -->
+                    <article class="grid lg:grid-cols-12 gap-10 lg:gap-14 items-center reveal">
+                        <div class="lg:col-span-7">
+                            <div onclick="openProjectVideoModal('numbermatch')"
+                                class="preview-media group relative rounded-2xl overflow-hidden bg-ink-900 aspect-[16/10] ring-1 ring-slate-800 cursor-pointer shadow-sm">
+                                <img src="logonumbermatch.png" alt="Number Match build Unity"
+                                    class="w-full h-full object-cover"
+                                    onerror="this.src='https://placehold.co/800x500/232122/F7B279?text=Number+Match'">
+                                <div
+                                    class="absolute inset-0 bg-ink-900/75 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col items-center justify-center p-6 text-center">
+                                    <span class="text-[11px] font-bold uppercase tracking-[.2em] text-brand-300">Casual
+                                        / Puzzle · Unity / C#</span>
+                                    <h4 class="mt-2 font-display text-2xl sm:text-3xl font-extrabold text-white">Number
+                                        Match</h4>
+                                    <span
+                                        class="mt-4 inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-brand-600 text-white text-xs font-bold shadow">
+                                        <i data-lucide="play" class="w-3.5 h-3.5 fill-current"></i> Gameplay Demo
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="lg:col-span-5">
+                            <div class="flex items-center gap-3">
+                                <span class="font-display text-4xl font-extrabold text-slate-200 leading-none">03</span>
+                                <span class="text-[10px] font-bold uppercase tracking-[.18em] text-brand-600">Unity / C#
+                                    / uGUI</span>
+                            </div>
+                            <h3 class="mt-3 font-display text-3xl font-extrabold text-ink-900">Number Match (Casual /
+                                Puzzle)</h3>
+
+                            <ul class="mt-6 space-y-3.5 text-[13px] text-ink-500 border-t border-slate-200 pt-4">
+                                <li>
+                                    <strong class="text-ink-900 font-semibold">Core Mechanic &amp; Match Rule:</strong>
+                                    Thiết kế luật nối số (bằng nhau hoặc tổng bằng 10) theo đường kề/gap/đường thẳng,
+                                    hỗ trợ nối cuối hàng sang đầu hàng dưới; khóa input trong lúc animation/collapse để
+                                    giữ nhịp chơi rõ ràng.
+                                </li>
+                                <li>
+                                    <strong class="text-ink-900 font-semibold">Board Generation &amp; Cân bằng:</strong>
+                                    Sinh board giảm match liền kề quá dễ, đảm bảo đầu ván có cặp ăn được và tạo chuỗi
+                                    mở đường (chain potential); khi dùng Plus, tính toán rải số để tạo thêm nước đi với
+                                    cả số mới và số có sẵn trên board.
+                                </li>
+                                <li>
+                                    <strong class="text-ink-900 font-semibold">Hint/Plus &amp; Feedback:</strong> Hint 3
+                                    lượt (đổi cặp không trừ lượt, refill/test flow, pulse Plus khi hết nước), Plus 5
+                                    lượt rải theo hàng với pop-in; scoring +1/+4/+10, popup điểm, best score realtime.
+                                </li>
+                                <li>
+                                    <strong class="text-ink-900 font-semibold">Progression, Save &amp; UX Flow:</strong>
+                                    Lưu/khôi phục score, best score, trạng thái board, hint/plus; luồng Main Menu
+                                    Continue/New Game/Confirm, Win Congratulation + pháo hoa + Win Panel, row collapse
+                                    animation và lazy-load hàng tối ưu hiển thị.
+                                </li>
+                            </ul>
+
+                            <div class="mt-7 flex flex-wrap items-center gap-6">
+                                <a href="https://github.com/hieunguyen443387/Game-Number-Match.git" target="_blank"
+                                    rel="noopener noreferrer"
+                                    class="inline-flex items-center gap-1.5 text-[13px] font-bold text-ink-500 hover-link">
+                                    Source Code <i data-lucide="github" class="w-3.5 h-3.5"></i>
+                                </a>
+                                <button onclick="openProjectVideoModal('numbermatch')"
+                                    class="inline-flex items-center gap-1.5 text-[13px] font-bold text-brand-700 hover-link">
+                                    Gameplay Demo <i data-lucide="play" class="w-3.5 h-3.5"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- 04: GAME 2048 -->
                     <article class="grid lg:grid-cols-12 gap-10 lg:gap-14 items-center reveal">
                         <div class="lg:col-span-7">
                             <div onclick="openProjectVideoModal('game2048')"
@@ -749,7 +820,7 @@
 
                         <div class="lg:col-span-5">
                             <div class="flex items-center gap-3">
-                                <span class="font-display text-4xl font-extrabold text-slate-200 leading-none">03</span>
+                                <span class="font-display text-4xl font-extrabold text-slate-200 leading-none">04</span>
                                 <span class="text-[10px] font-bold uppercase tracking-[.18em] text-brand-600">Unity /
                                     uGUI</span>
                             </div>
@@ -1162,6 +1233,9 @@
             ],
             game2048: [
                 { src: 'https://youtu.be/Xf0kKo3ctSE?si=xAtpLIy1H4Z_8caK', title: 'GAME 2048 — Gameplay Demo' }
+            ],
+            numbermatch: [
+                { src: 'https://www.youtube.com/watch?v=KXMAuPf1hc0', title: 'NUMBER MATCH — Gameplay Demo' }
             ]
         };
 
